@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özür Dilerim...</title>
+    <style>
+        :root {
+            --primary-color: #d63447;
+            --envelope-color: #e0e0e0;
+            --paper-color: #ffffff;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fdf2f2;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Arka plan süzülen kalpler */
+        #hearts {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        /* Zarfın ana kabı */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--envelope-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Zarfın Yan Kanatları (Mektubun önünde durması için) */
+        .envelope-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3; /* Mektup kağıdının önüne geçer */
+            background-image: 
+                linear-gradient(30deg, var(--envelope-color) 47%, #d4d4d4 50%, var(--envelope-color) 53%),
+                linear-gradient(-30deg, transparent 47%, #d4d4d4 50%, transparent 53%);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            clip-path: polygon(0% 0%, 50% 50%, 100% 0%, 100% 100%, 0% 100%);
+            background-color: var(--envelope-color);
+        }
+
+        /* Zarf Kapağı */
+        .envelope-cap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #cfcfcf;
+            z-index: 4;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        /* Mektup Kağıdı */
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: 260px;
+            height: 170px;
+            background: var(--paper-color);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            z-index: 2; /* Zarfın içinde, arka kanadın önünde */
+            transition: transform 0.7s ease;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .letter h2 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .letter p {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* Kalp Kilidi */
+        .heart-lock {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-color);
+            font-size: 35px;
+            z-index: 5;
+            transition: opacity 0.3s;
+        }
+
+        /* AÇILMA ANİMASYONU */
+        .envelope-wrapper.open .envelope-cap {
+            transform: rotateX(180deg);
+            z-index: 1; /* Kapak açılınca arkaya geçer */
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-140px);
+            z-index: 2;
+        }
+
+        .envelope-wrapper.open .heart-lock {
+            opacity: 0;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 10%;
+            color: #999;
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts"></div>
+
+    <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+        <div class="envelope-cap"></div>
+        <div class="heart-lock">❤</div>
+        <div class="letter">
+            <h2>Seni Çok Seviyorum</h2>
+            <p>Biliyorum, seni kırdım... Kalbim seninle dolu ve seni üzdüğüm her an için çok pişmanım. Lütfen beni affet.</p>
+            <span style="font-size: 25px;">🌹</span>
+        </div>
+    </div>
+
+    <div class="instruction">Lütfen kalbe tıkla...</div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-20px';
+            heart.style.color = '#ffb3b3';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.opacity = Math.random();
+            heart.style.transition = `transform ${Math.random() * 3 + 3}s linear`;
+            
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+            }, 100);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
